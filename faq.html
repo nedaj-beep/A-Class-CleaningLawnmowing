@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Frequently asked questions about A-Class Cleaning & Lawnmowing — pricing, bookings, service areas and more. South-West Sydney." />
+  <title>FAQ | A-Class Cleaning & Lawnmowing</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: #111; background: #fff; margin: 0; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Syne', sans-serif; }
+
+    :root {
+      --pink: #E8198B;
+      --pink-dark: #c41576;
+      --teal: #62D4D4;
+      --teal-dark: #44b8b8;
+      --grey: #F7F7F7;
+    }
+
+    /* Announcement */
+    .announcement-bar { background: var(--pink); overflow: hidden; white-space: nowrap; padding: 8px 0; }
+    .marquee-track { display: inline-flex; animation: marquee 32s linear infinite; }
+    .marquee-track span { color: #fff; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; padding-right: 48px; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* Navbar */
+    #navbar { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid rgba(17,17,17,0.07); box-shadow: 0 1px 8px rgba(17,17,17,0.05); transition: box-shadow 0.35s ease; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 82px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; }
+    #navbar.scrolled { background: rgba(255,255,255,0.97); backdrop-filter: blur(16px); box-shadow: 0 2px 16px rgba(17,17,17,0.09); }
+    .nav-logo { height: 82px; display: flex; align-items: center; }
+    .nav-logo img { height: 64px; width: auto; object-fit: contain; }
+    nav[aria-label="Main navigation"] { justify-self: center; display: flex; align-items: center; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; margin: 0; padding: 0; }
+    .nav-glow-item { position: relative; }
+    .nav-glow-link { position: relative; display: block; perspective: 600px; text-decoration: none; }
+    .nav-glow-bg { position: absolute; inset: 0; border-radius: 10px; opacity: 0; transform: scale(0.8); pointer-events: none; transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+    .nav-glow-link:hover .nav-glow-bg { opacity: 1; transform: scale(1.6); }
+    .nav-link-front, .nav-link-back { display: flex; align-items: center; padding: 8px 14px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: #111; }
+    .nav-link-front { position: relative; z-index: 1; transform-style: preserve-3d; transform-origin: center bottom; transition: transform 0.45s cubic-bezier(0.2,0.9,0.3,1), opacity 0.3s ease; }
+    .nav-link-back { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; transform-style: preserve-3d; transform-origin: center top; transform: rotateX(90deg); transition: transform 0.45s cubic-bezier(0.2,0.9,0.3,1), opacity 0.3s ease; }
+    .nav-glow-link:hover .nav-link-front { transform: rotateX(-90deg); opacity: 0; }
+    .nav-glow-link:hover .nav-link-back { transform: rotateX(0deg); opacity: 1; }
+    .glow-services .nav-glow-bg { background: radial-gradient(circle, rgba(232,25,139,0.18) 0%, transparent 100%); }
+    .glow-pricing  .nav-glow-bg { background: radial-gradient(circle, rgba(98,212,212,0.22) 0%, transparent 100%); }
+    .glow-faq      .nav-glow-bg { background: radial-gradient(circle, rgba(34,197,94,0.18) 0%, transparent 100%); }
+    .glow-contact  .nav-glow-bg { background: radial-gradient(circle, rgba(232,25,139,0.14) 0%, transparent 100%); }
+    .nav-book-btn { display: inline-flex; align-items: center; background: var(--pink); color: #fff !important; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; padding: 10px 22px; border-radius: 100px; text-decoration: none; transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; box-shadow: 0 2px 10px rgba(232,25,139,0.32); white-space: nowrap; }
+    .nav-book-btn:hover { background: var(--pink-dark); transform: translateY(-1px) scale(1.03); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px 8px; background: none; border: none; outline: none; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: #111; border-radius: 2px; transition: transform 0.25s ease, opacity 0.25s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    #mobile-menu { display: none; position: fixed; inset: 0; background: #fff; z-index: 200; padding: 96px 32px 48px; pointer-events: none; opacity: 0; transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.25,0.9,0.3,1), opacity 0.25s ease; }
+    #mobile-menu.open { display: block; pointer-events: all; opacity: 1; transform: translateX(0); }
+    .mobile-close-btn { position: absolute; top: 20px; right: 24px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: #111; font-size: 22px; }
+    #mobile-menu ul { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; }
+    #mobile-menu ul a { display: block; padding: 16px 0; font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 600; color: #111; text-decoration: none; border-bottom: 1px solid #f0f0f0; transition: color 0.18s ease; }
+    #mobile-menu ul a:hover { color: var(--pink); }
+    .mobile-book-btn { display: block; text-align: center; background: var(--pink); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; padding: 16px 24px; border-radius: 100px; text-decoration: none; margin-top: 16px; }
+    @media (max-width: 768px) { .nav-links { display: none; } .hamburger { display: flex; } }
+
+    /* Page hero */
+    .page-hero { background: #fff; padding: 72px 24px 80px; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(98,212,212,0.07) 0%, transparent 70%), radial-gradient(ellipse 60% 70% at 10% 30%, rgba(232,25,139,0.04) 0%, transparent 60%); pointer-events: none; }
+    .page-hero-inner { max-width: 680px; margin: 0 auto; text-align: center; position: relative; }
+    .page-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(232,25,139,0.08); color: var(--pink); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 20px; }
+    .page-title { font-family: 'Syne', sans-serif; font-size: clamp(34px, 5vw, 52px); font-weight: 700; letter-spacing: -0.01em; color: #111; margin: 0 0 18px; line-height: 1.18; }
+    .page-title .accent { color: var(--pink); }
+    .page-subtitle { font-family: 'DM Sans', sans-serif; font-size: 17px; color: #666; line-height: 1.75; max-width: 520px; margin: 0 auto; }
+
+    /* FAQ layout */
+    #faq-main { background: var(--grey); padding: 72px 24px 96px; }
+    .faq-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 220px 1fr; gap: 56px; align-items: start; }
+
+    /* Category nav */
+    .faq-nav { position: sticky; top: 108px; }
+    .faq-nav-title { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #999; margin-bottom: 12px; }
+    .faq-nav-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .faq-nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #666;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .faq-nav-btn:hover { background: rgba(232,25,139,0.07); color: var(--pink); }
+    .faq-nav-btn.active { background: rgba(232,25,139,0.10); color: var(--pink); font-weight: 600; }
+
+    @media (max-width: 800px) { .faq-grid { grid-template-columns: 1fr; } .faq-nav { position: static; margin-bottom: 32px; } .faq-nav-list { flex-direction: row; flex-wrap: wrap; gap: 8px; } }
+
+    /* FAQ sections */
+    .faq-section { display: none; }
+    .faq-section.active { display: block; }
+    .faq-section-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: #111; margin: 0 0 24px; }
+
+    /* Accordion */
+    .faq-item {
+      background: #fff;
+      border: 1px solid #ececec;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+    .faq-item.open { box-shadow: 0 4px 20px rgba(232,25,139,0.09); border-color: rgba(232,25,139,0.20); }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+    .faq-question:hover { background: rgba(232,25,139,0.02); }
+
+    .faq-q-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #111;
+      line-height: 1.45;
+    }
+
+    .faq-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--grey);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.18s ease, transform 0.3s cubic-bezier(.34,1.56,.64,1);
+    }
+
+    .faq-item.open .faq-chevron {
+      background: rgba(232,25,139,0.10);
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .faq-answer-inner {
+      padding: 0 24px 22px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #555;
+      line-height: 1.78;
+      border-top: 1px solid #f0f0f0;
+      padding-top: 16px;
+    }
+
+    .faq-answer-inner a { color: var(--pink); text-decoration: underline; }
+    .faq-answer-inner strong { color: #111; font-weight: 600; }
+
+    /* CTA band */
+    #cta { background: var(--pink); padding: 72px 24px; position: relative; overflow: hidden; }
+    #cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 100% at 0% 50%, rgba(255,255,255,0.07) 0%, transparent 60%), radial-gradient(ellipse 50% 100% at 100% 50%, rgba(255,255,255,0.07) 0%, transparent 60%); pointer-events: none; }
+    .cta-inner { max-width: 680px; margin: 0 auto; text-align: center; position: relative; }
+    .cta-title { font-family: 'Syne', sans-serif; font-size: clamp(26px, 4vw, 38px); font-weight: 700; color: #fff; margin: 0 0 14px; line-height: 1.2; }
+    .cta-sub { font-family: 'DM Sans', sans-serif; font-size: 16px; color: rgba(255,255,255,0.80); line-height: 1.7; margin: 0 0 32px; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .cta-btn-white { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--pink); font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; padding: 13px 28px; border-radius: 8px; text-decoration: none; transition: transform 0.15s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    .cta-btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.20); }
+    .cta-btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600; padding: 13px 28px; border-radius: 8px; text-decoration: none; border: 1.5px solid rgba(255,255,255,0.40); transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease; }
+    .cta-btn-ghost:hover { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.70); transform: translateY(-1px); }
+
+    /* Footer */
+    #footer { background: #0a0a0a; padding: 56px 24px 32px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 32px; }
+    .footer-brand-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .footer-brand-desc { font-family: 'DM Sans', sans-serif; font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 20px; }
+    .footer-contact-item { display: flex; align-items: center; gap: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: rgba(255,255,255,0.55); margin-bottom: 10px; text-decoration: none; transition: color 0.18s ease; }
+    .footer-contact-item:hover { color: var(--teal); }
+    .footer-col-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+    .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-family: 'DM Sans', sans-serif; font-size: 14px; color: rgba(255,255,255,0.50); text-decoration: none; transition: color 0.18s ease; }
+    .footer-links a:hover { color: var(--pink); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-family: 'DM Sans', sans-serif; font-size: 13px; color: rgba(255,255,255,0.30); }
+    @media (max-width: 768px) { .footer-top { grid-template-columns: 1fr; gap: 32px; } }
+  </style>
+</head>
+<body>
+
+  <div class="announcement-bar">
+    <div class="marquee-track">
+      <span>Have a question? Call us on 0417 451 067</span>
+      <span>Free quotes for all services — no obligation</span>
+      <span>Lawn mowing · Cleaning · Combo packages</span>
+      <span>South-West Sydney &amp; surrounds</span>
+      <span>Have a question? Call us on 0417 451 067</span>
+      <span>Free quotes for all services — no obligation</span>
+      <span>Lawn mowing · Cleaning · Combo packages</span>
+      <span>South-West Sydney &amp; surrounds</span>
+    </div>
+  </div>
+
+  <header id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <a href="index.html"><img src="476765630_1256433605954641_3192302183061314349_n.jpg" alt="A-Class Cleaning & Lawnmowing" /></a>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li class="nav-glow-item glow-services"><a href="services.html" class="nav-glow-link"><span class="nav-glow-bg"></span><span class="nav-link-front">Services</span><span class="nav-link-back">Services</span></a></li>
+          <li class="nav-glow-item glow-pricing"><a href="pricing.html" class="nav-glow-link"><span class="nav-glow-bg"></span><span class="nav-link-front">Pricing</span><span class="nav-link-back">Pricing</span></a></li>
+          <li class="nav-glow-item glow-faq"><a href="faq.html" class="nav-glow-link"><span class="nav-glow-bg"></span><span class="nav-link-front">FAQ</span><span class="nav-link-back">FAQ</span></a></li>
+          <li class="nav-glow-item glow-contact"><a href="contact.html" class="nav-glow-link"><span class="nav-glow-bg"></span><span class="nav-link-front">Contact</span><span class="nav-link-back">Contact</span></a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <a href="contact.html" class="nav-book-btn" id="desktop-cta" style="display:none;">Get a Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu">
+    <button class="mobile-close-btn" id="mobile-close">&#10005;</button>
+    <ul>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="mobile-book-btn">Get a Free Quote</a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-eyebrow">Common Questions</div>
+      <h1 class="page-title">Frequently Asked <span class="accent">Questions</span></h1>
+      <p class="page-subtitle">Can't find the answer you're looking for? Call us on <a href="tel:0417451067" style="color:var(--pink);font-weight:600;">0417 451 067</a> and we'll be happy to help.</p>
+    </div>
+  </section>
+
+  <!-- FAQ Main -->
+  <section id="faq-main">
+    <div class="faq-grid">
+      <!-- Category Nav -->
+      <aside>
+        <div class="faq-nav">
+          <div class="faq-nav-title">Categories</div>
+          <ul class="faq-nav-list">
+            <li><button class="faq-nav-btn active" onclick="showCategory('general', this)">General</button></li>
+            <li><button class="faq-nav-btn" onclick="showCategory('lawn', this)">Lawn Mowing</button></li>
+            <li><button class="faq-nav-btn" onclick="showCategory('cleaning', this)">Cleaning</button></li>
+            <li><button class="faq-nav-btn" onclick="showCategory('pricing', this)">Pricing</button></li>
+            <li><button class="faq-nav-btn" onclick="showCategory('booking', this)">Bookings</button></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- FAQ Content -->
+      <div>
+
+        <!-- General -->
+        <div class="faq-section active" id="cat-general">
+          <div class="faq-section-title">General Questions</div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">What areas do you service?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">We service South-West Sydney and surrounding suburbs including Calamvale, Liverpool, Walloong, Cabramatta, Fairfield, Wetherill Park, Prestons, Green Valley, Bossley Park, Canley Vale, Miller and nearby areas. Not sure if we cover your suburb? Just call us on <a href="tel:0417451067">0417 451 067</a> and we'll let you know.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Are you insured?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Yes, <strong>A-Class Cleaning & Lawnmowing is fully insured.</strong> You can have complete peace of mind knowing that our team is covered while working in and around your property.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How experienced is your team?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Our team has over 10 years of combined experience in cleaning and lawn maintenance. We take pride in our work and treat every property as if it were our own — regardless of whether it's a small unit or a large family home.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Do you bring your own equipment and supplies?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Yes. For lawn mowing, we bring all our own equipment — mowers, whipper snippers, blowers and more. For cleaning, we supply all professional-grade cleaning products unless you have specific preferences or requirements.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">What days do you operate?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">We operate <strong>Monday to Friday 7am–6pm</strong> and <strong>Saturday 7am–4pm</strong>. Sunday appointments are available by arrangement. Give us a call and we'll do our best to fit around your schedule.</div></div>
+          </div>
+        </div>
+
+        <!-- Lawn Mowing -->
+        <div class="faq-section" id="cat-lawn">
+          <div class="faq-section-title">Lawn Mowing</div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">What does a standard lawn mow include?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Every standard lawn mow includes: <strong>mowing to your preferred height, clean edge trimming along paths and driveways, whipper snipping around fences and posts, and blowing down all hard surfaces.</strong> Clippings can be bagged or mulched — just let us know your preference.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">My lawn is very overgrown — can you still help?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Absolutely. We regularly handle overgrown lawns and can cut them back to a manageable state in a single visit. There may be an additional charge for heavily overgrown properties — we'll let you know upfront when you call for a quote.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Do I need to be home when you mow?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">No — as long as we can access your yard, you don't need to be home. Many of our regular customers set up access instructions when booking, and we get on with the job while they're at work. We'll send a message when we're done.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How often should I have my lawn mowed?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">During the warmer months (spring and summer), fortnightly is typically recommended for most lawns. In cooler months, monthly is often enough. However, this varies by grass type and how fast your lawn grows. We're happy to advise when we see your property.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Do you do hedges and garden beds as well?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Yes! Hedge trimming and garden bed tidying are available as add-on services. Ask about these when you call to get your quote and we'll include them in your service if needed.</div></div>
+          </div>
+        </div>
+
+        <!-- Cleaning -->
+        <div class="faq-section" id="cat-cleaning">
+          <div class="faq-section-title">House Cleaning</div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">What's the difference between a routine clean and a deep clean?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">A <strong>routine clean</strong> covers all the regular maintenance areas — vacuuming, mopping, kitchen benches, bathroom cleaning, dusting and surfaces. A <strong>deep clean</strong> includes everything in a routine clean, plus inside the oven, inside the fridge (if empty), grout scrubbing, inside cupboards and drawers, ceiling fans, and light fittings. Deep cleans take longer and are priced accordingly.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Do I need to be home during the clean?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">It's up to you. Many customers prefer to be home the first time to show us around, but after that, most prefer to let us in and get on with their day. We're completely trustworthy and can discuss key access arrangements if needed.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">What should I do to prepare before a clean?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Not much — we do the hard work! It helps to have clutter tidied away so we can clean all surfaces properly. For kitchen and oven cleans, remove any food items beforehand. If there are valuables or fragile items you're concerned about, just let us know.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Can you guarantee I'll get my bond back with an end-of-lease clean?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">We clean to the highest standard and our end-of-lease cleans are designed to meet real estate agent inspection requirements. While we can't control external factors (like pre-existing damage), we stand behind our work — if there's a cleaning-related issue raised at inspection, contact us and we'll return to address it.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Do you do commercial cleaning as well as residential?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Yes, we service both residential and small commercial properties. Get in touch to discuss your requirements and we'll provide a tailored quote for your business.</div></div>
+          </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="faq-section" id="cat-pricing">
+          <div class="faq-section-title">Pricing</div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How do you calculate your prices?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Pricing is based on the type of service, the size of the property, and any specific requirements. We provide a clear, upfront quote before we start — no hidden fees. Check our <a href="pricing.html">Pricing page</a> for indicative ranges, or call us on <a href="tel:0417451067">0417 451 067</a> for an accurate quote.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Are there discounts for regular bookings?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Yes! We offer loyalty discounts for regular customers: <strong>5% off for fortnightly bookings</strong> and <strong>10% off for weekly bookings.</strong> These are applied automatically when you set up a recurring schedule.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Do combo bookings save money?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Absolutely. Booking lawn mowing and cleaning together in a single visit saves you up to <strong>15%</strong> compared to booking each service separately. It's also more convenient — one visit, one invoice, one less thing to organise.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Are there any hidden charges?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">No. We quote you a clear price before starting and that's what you pay. The only time pricing may change is if the scope of work is significantly different from what was described at the time of quoting — and even then, we'll always discuss it with you before proceeding.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">What payment methods do you accept?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">We accept bank transfer and cash. We'll confirm payment details when we send through your quote.</div></div>
+          </div>
+        </div>
+
+        <!-- Booking -->
+        <div class="faq-section" id="cat-booking">
+          <div class="faq-section-title">Bookings</div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How do I book?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">The easiest way is to <strong>call us on <a href="tel:0417451067">0417 451 067</a></strong> for a quick free quote and to lock in a time. You can also <a href="contact.html">fill in our contact form</a> or send us a message on Facebook and we'll get back to you promptly.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How far in advance do I need to book?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">We often have availability within the same week, though popular time slots can fill quickly. We recommend calling a few days ahead for routine services. For end-of-lease cleans, booking at least a week in advance is ideal to guarantee your preferred date.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Can I cancel or reschedule?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Yes. We just ask that you give us as much notice as possible — ideally at least 24 hours. We understand that life happens and we'll always try to find a new time that works for you.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">What happens if it rains on my scheduled lawn mowing day?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">If weather conditions make it unsafe or impractical to mow, we'll contact you to reschedule at no extra cost. Light drizzle is generally fine — we'll use our judgement and always communicate with you ahead of time.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Can I set up a recurring schedule?</span>
+              <div class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="faq-answer"><div class="faq-answer-inner">Absolutely — and we encourage it! Regular customers get priority scheduling and loyalty discounts. Whether it's weekly, fortnightly or monthly, we'll lock in your regular slot so you never have to think about it.</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta-inner">
+      <h2 class="cta-title">Still Have Questions?</h2>
+      <p class="cta-sub">Give us a call on 0417 451 067 — we're happy to chat through anything and give you a free, no-obligation quote.</p>
+      <div class="cta-btns">
+        <a href="tel:0417451067" class="cta-btn-white">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6.09 6.09l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call 0417 451 067
+        </a>
+        <a href="contact.html" class="cta-btn-ghost">Send a Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">A-Class Cleaning &amp; Lawnmowing</div>
+          <p class="footer-brand-desc">Professional cleaning and lawn mowing across South-West Sydney.</p>
+          <a href="tel:0417451067" class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6.09 6.09l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0417 451 067</a>
+          <a href="mailto:dbparisd4@gmail.com" class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>dbparisd4@gmail.com</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Pages</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">FAQ Topics</div>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showCategory('general', document.querySelectorAll('.faq-nav-btn')[0]); return false;">General</a></li>
+            <li><a href="#" onclick="showCategory('lawn', document.querySelectorAll('.faq-nav-btn')[1]); return false;">Lawn Mowing</a></li>
+            <li><a href="#" onclick="showCategory('cleaning', document.querySelectorAll('.faq-nav-btn')[2]); return false;">Cleaning</a></li>
+            <li><a href="#" onclick="showCategory('pricing', document.querySelectorAll('.faq-nav-btn')[3]); return false;">Pricing</a></li>
+            <li><a href="#" onclick="showCategory('booking', document.querySelectorAll('.faq-nav-btn')[4]); return false;">Bookings</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2025 A-Class Cleaning &amp; Lawnmowing Service. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileClose = document.getElementById('mobile-close');
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    mobileClose.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    const desktopCta = document.getElementById('desktop-cta');
+    function checkCtaVisibility() { desktopCta.style.display = window.innerWidth > 768 ? 'inline-flex' : 'none'; }
+    checkCtaVisibility();
+    window.addEventListener('resize', checkCtaVisibility);
+
+    // FAQ Category switching
+    function showCategory(cat, btn) {
+      document.querySelectorAll('.faq-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.faq-nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('cat-' + cat).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // FAQ Accordion
+    function toggleFaq(question) {
+      const item = question.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const isOpen = item.classList.contains('open');
+
+      // Close all others in same section
+      const section = item.closest('.faq-section');
+      section.querySelectorAll('.faq-item.open').forEach(openItem => {
+        if (openItem !== item) {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-answer').style.maxHeight = '0';
+        }
+      });
+
+      if (isOpen) {
+        item.classList.remove('open');
+        answer.style.maxHeight = '0';
+      } else {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    }
+  </script>
+</body>
+</html>

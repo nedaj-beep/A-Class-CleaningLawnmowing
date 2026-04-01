@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="A-Class Cleaning & Lawnmowing Services — lawn mowing, house cleaning, deep cleans and end-of-lease. South-West Sydney. Call 0417 451 067." />
+  <title>Services | A-Class Cleaning & Lawnmowing</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: #111111;
+      background: #ffffff;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Syne', sans-serif; }
+
+    :root {
+      --pink: #E8198B;
+      --pink-dark: #c41576;
+      --teal: #62D4D4;
+      --teal-dark: #44b8b8;
+      --charcoal: #111111;
+      --white: #FFFFFF;
+      --grey: #F7F7F7;
+    }
+
+    /* Announcement bar */
+    .announcement-bar { background: var(--pink); overflow: hidden; white-space: nowrap; padding: 8px 0; }
+    .marquee-track { display: inline-flex; animation: marquee 32s linear infinite; }
+    .marquee-track span { color: #fff; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; padding-right: 48px; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* Navbar */
+    #navbar { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid rgba(17,17,17,0.07); box-shadow: 0 1px 8px rgba(17,17,17,0.05); transition: box-shadow 0.35s ease; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 82px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; }
+    #navbar.scrolled { background: rgba(255,255,255,0.97); backdrop-filter: blur(16px); box-shadow: 0 2px 16px rgba(17,17,17,0.09); }
+    .nav-logo { overflow: hidden; height: 82px; display: flex; align-items: center; }
+    .nav-logo img { height: 64px; width: auto; object-fit: contain; }
+    nav[aria-label="Main navigation"] { justify-self: center; display: flex; align-items: center; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; margin: 0; padding: 0; }
+    .nav-glow-item { position: relative; }
+    .nav-glow-link { position: relative; display: block; perspective: 600px; text-decoration: none; }
+    .nav-glow-bg { position: absolute; inset: 0; border-radius: 10px; opacity: 0; transform: scale(0.8); pointer-events: none; transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+    .nav-glow-link:hover .nav-glow-bg { opacity: 1; transform: scale(1.6); }
+    .nav-link-front, .nav-link-back { display: flex; align-items: center; padding: 8px 14px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: #111; }
+    .nav-link-front { transform-style: preserve-3d; transform-origin: center bottom; transition: transform 0.45s cubic-bezier(0.2,0.9,0.3,1), opacity 0.3s ease; position: relative; z-index: 1; }
+    .nav-link-back { transform-style: preserve-3d; transform-origin: center top; transform: rotateX(90deg); transition: transform 0.45s cubic-bezier(0.2,0.9,0.3,1), opacity 0.3s ease; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; }
+    .nav-glow-link:hover .nav-link-front { transform: rotateX(-90deg); opacity: 0; }
+    .nav-glow-link:hover .nav-link-back { transform: rotateX(0deg); opacity: 1; }
+    .glow-services .nav-glow-bg { background: radial-gradient(circle, rgba(232,25,139,0.18) 0%, rgba(232,25,139,0.06) 50%, transparent 100%); }
+    .glow-pricing  .nav-glow-bg { background: radial-gradient(circle, rgba(98,212,212,0.22) 0%, rgba(98,212,212,0.08) 50%, transparent 100%); }
+    .glow-faq      .nav-glow-bg { background: radial-gradient(circle, rgba(34,197,94,0.18) 0%, rgba(22,163,74,0.06) 50%, transparent 100%); }
+    .glow-contact  .nav-glow-bg { background: radial-gradient(circle, rgba(232,25,139,0.14) 0%, rgba(98,212,212,0.08) 50%, transparent 100%); }
+    .nav-book-btn { display: inline-flex; align-items: center; background: var(--pink); color: #fff !important; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; padding: 10px 22px; border-radius: 100px; text-decoration: none; transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease; box-shadow: 0 2px 10px rgba(232,25,139,0.32); white-space: nowrap; }
+    .nav-book-btn:hover { background: var(--pink-dark); transform: translateY(-1px) scale(1.03); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px 8px; background: none; border: none; outline: none; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: #111; border-radius: 2px; transition: transform 0.25s ease, opacity 0.25s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    #mobile-menu { display: none; position: fixed; inset: 0; background: #fff; z-index: 200; padding: 96px 32px 48px; pointer-events: none; opacity: 0; transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.25,0.9,0.3,1), opacity 0.25s ease; }
+    #mobile-menu.open { display: block; pointer-events: all; opacity: 1; transform: translateX(0); }
+    .mobile-close-btn { position: absolute; top: 20px; right: 24px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: #111; font-size: 22px; }
+    #mobile-menu ul { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; }
+    #mobile-menu ul a { display: block; padding: 16px 0; font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 600; color: #111; text-decoration: none; border-bottom: 1px solid #f0f0f0; transition: color 0.18s ease; }
+    #mobile-menu ul a:hover { color: var(--pink); }
+    .mobile-book-btn { display: block; text-align: center; background: var(--pink); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; padding: 16px 24px; border-radius: 100px; text-decoration: none; margin-top: 16px; }
+    @media (max-width: 768px) { .nav-links { display: none; } .hamburger { display: flex; } }
+
+    /* Page hero */
+    .page-hero {
+      background: #FFFFFF;
+      padding: 72px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 50%, rgba(98,212,212,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 70% at 10% 30%, rgba(232,25,139,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .page-hero-inner { max-width: 760px; margin: 0 auto; text-align: center; position: relative; }
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,25,139,0.08);
+      color: var(--pink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .page-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #111;
+      margin: 0 0 18px;
+      line-height: 1.18;
+    }
+    .page-title .accent { color: var(--pink); }
+    .page-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      color: #666;
+      line-height: 1.75;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Section shared */
+    .section-eyebrow {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #111;
+      margin: 0 0 14px;
+      line-height: 1.2;
+    }
+    .section-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      color: #666;
+      line-height: 1.75;
+      max-width: 520px;
+    }
+
+    /* Service detail blocks */
+    .service-section { padding: 80px 24px; }
+    .service-section:nth-child(even) { background: var(--grey); }
+    .service-section:nth-child(odd) { background: #FFFFFF; }
+
+    .service-detail-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .service-detail-inner.reverse { direction: rtl; }
+    .service-detail-inner.reverse > * { direction: ltr; }
+
+    .service-detail-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,25,139,0.08);
+      color: var(--pink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .service-detail-label.teal {
+      background: rgba(98,212,212,0.12);
+      color: var(--teal-dark);
+    }
+
+    .service-detail-heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #111;
+      margin: 0 0 16px;
+      line-height: 1.2;
+    }
+
+    .service-detail-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      color: #555;
+      line-height: 1.78;
+      margin: 0 0 28px;
+    }
+
+    .service-checklist {
+      list-style: none;
+      margin: 0 0 32px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #333;
+      line-height: 1.55;
+    }
+
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-icon.pink { background: rgba(232,25,139,0.10); }
+    .check-icon.teal { background: rgba(98,212,212,0.15); }
+
+    .service-visual {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--grey);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 40px rgba(17,17,17,0.10), 0 2px 8px rgba(17,17,17,0.06);
+    }
+
+    .service-visual-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-visual-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .service-visual-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-visual-icon.pink { background: rgba(232,25,139,0.10); }
+    .service-visual-icon.teal { background: rgba(98,212,212,0.15); }
+
+    .service-visual-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #999;
+    }
+
+    .service-visual-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: #bbb;
+    }
+
+    .btn-pink {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.15s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease;
+      box-shadow: 0 4px 16px rgba(232,25,139,0.28);
+    }
+
+    .btn-pink:hover { background: var(--pink-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,25,139,0.36); }
+    .btn-pink:active { transform: translateY(0); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #111;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid #ddd;
+      transition: border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-outline:hover { border-color: var(--pink); color: var(--pink); transform: translateY(-1px); }
+
+    @media (max-width: 900px) {
+      .service-detail-inner { grid-template-columns: 1fr; gap: 40px; }
+      .service-detail-inner.reverse { direction: ltr; }
+    }
+
+    /* Add-ons grid */
+    #addons { background: #111111; padding: 80px 24px; position: relative; overflow: hidden; }
+    #addons::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 20% 50%, rgba(232,25,139,0.10) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 80% at 80% 50%, rgba(98,212,212,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .addons-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+    .addons-header { text-align: center; margin-bottom: 48px; }
+    .addons-header .section-eyebrow { color: rgba(255,255,255,0.55); }
+    .addons-header .section-title { color: #FFFFFF; }
+    .addons-header .section-subtitle { color: rgba(255,255,255,0.55); margin: 0 auto; }
+    .addons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .addon-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 28px 24px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .addon-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(232,25,139,0.25); }
+    .addon-card-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: #FFFFFF; margin-bottom: 8px; }
+    .addon-card-desc { font-family: 'DM Sans', sans-serif; font-size: 14px; color: rgba(255,255,255,0.50); line-height: 1.65; }
+    @media (max-width: 760px) { .addons-grid { grid-template-columns: 1fr; } }
+
+    /* CTA */
+    #cta { background: var(--pink); padding: 72px 24px; position: relative; overflow: hidden; }
+    #cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 50% 100% at 0% 50%, rgba(255,255,255,0.07) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 100% at 100% 50%, rgba(255,255,255,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-inner { max-width: 680px; margin: 0 auto; text-align: center; position: relative; }
+    .cta-title { font-family: 'Syne', sans-serif; font-size: clamp(26px, 4vw, 38px); font-weight: 700; color: #FFFFFF; margin: 0 0 14px; line-height: 1.2; }
+    .cta-sub { font-family: 'DM Sans', sans-serif; font-size: 16px; color: rgba(255,255,255,0.80); line-height: 1.7; margin: 0 0 32px; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .cta-btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--pink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.15s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .cta-btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.20); }
+    .cta-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.40);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+    .cta-btn-ghost:hover { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.70); transform: translateY(-1px); }
+
+    /* Footer */
+    #footer { background: #0a0a0a; padding: 56px 24px 32px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 32px; }
+    .footer-brand-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .footer-brand-desc { font-family: 'DM Sans', sans-serif; font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 20px; }
+    .footer-contact-item { display: flex; align-items: center; gap: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: rgba(255,255,255,0.55); margin-bottom: 10px; text-decoration: none; transition: color 0.18s ease; }
+    .footer-contact-item:hover { color: var(--teal); }
+    .footer-col-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+    .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-family: 'DM Sans', sans-serif; font-size: 14px; color: rgba(255,255,255,0.50); text-decoration: none; transition: color 0.18s ease; }
+    .footer-links a:hover { color: var(--pink); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-family: 'DM Sans', sans-serif; font-size: 13px; color: rgba(255,255,255,0.30); }
+    @media (max-width: 768px) { .footer-top { grid-template-columns: 1fr; gap: 32px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="marquee-track">
+      <span>Call 0417 451 067 for a free quote</span>
+      <span>Lawn Mowing — Regular, Fortnightly &amp; One-off</span>
+      <span>House Cleaning — Routine, Deep &amp; End of Lease</span>
+      <span>Combo packages available — save on Lawn + Clean</span>
+      <span>Call 0417 451 067 for a free quote</span>
+      <span>Lawn Mowing — Regular, Fortnightly &amp; One-off</span>
+      <span>House Cleaning — Routine, Deep &amp; End of Lease</span>
+      <span>Combo packages available — save on Lawn + Clean</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <a href="index.html"><img src="476765630_1256433605954641_3192302183061314349_n.jpg" alt="A-Class Cleaning & Lawnmowing" /></a>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li class="nav-glow-item glow-services"><a href="services.html" class="nav-glow-link"><span class="nav-glow-bg"></span><span class="nav-link-front">Services</span><span class="nav-link-back">Services</span></a></li>
+          <li class="nav-glow-item glow-pricing"><a href="pricing.html" class="nav-glow-link"><span class="nav-glow-bg"></span><span class="nav-link-front">Pricing</span><span class="nav-link-back">Pricing</span></a></li>
+          <li class="nav-glow-item glow-faq"><a href="faq.html" class="nav-glow-link"><span class="nav-glow-bg"></span><span class="nav-link-front">FAQ</span><span class="nav-link-back">FAQ</span></a></li>
+          <li class="nav-glow-item glow-contact"><a href="contact.html" class="nav-glow-link"><span class="nav-glow-bg"></span><span class="nav-link-front">Contact</span><span class="nav-link-back">Contact</span></a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <a href="contact.html" class="nav-book-btn" id="desktop-cta" style="display:none;">Get a Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu">
+    <button class="mobile-close-btn" id="mobile-close">&#10005;</button>
+    <ul>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="mobile-book-btn">Get a Free Quote</a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-eyebrow">What We Offer</div>
+      <h1 class="page-title">Our <span class="accent">Services</span></h1>
+      <p class="page-subtitle">From perfectly trimmed lawns to spotlessly clean homes — A-Class delivers professional results every time, across South-West Sydney.</p>
+    </div>
+  </section>
+
+  <!-- Lawn Mowing -->
+  <section class="service-section" id="lawn-mowing">
+    <div class="service-detail-inner">
+      <div>
+        <div class="service-detail-label teal">Lawn Mowing</div>
+        <h2 class="service-detail-heading">A Perfectly Manicured Lawn, Every Visit</h2>
+        <p class="service-detail-desc">We take the hassle out of lawn maintenance. Whether you need a one-off mow or a regular schedule, our team arrives on time with all the right equipment — ready to make your yard look its absolute best.</p>
+        <ul class="service-checklist">
+          <li>
+            <div class="check-icon teal">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#44b8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Mowing to your preferred height
+          </li>
+          <li>
+            <div class="check-icon teal">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#44b8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Clean edge trimming along paths, driveways and garden beds
+          </li>
+          <li>
+            <div class="check-icon teal">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#44b8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Whipper snipping around fences, posts and tight spots
+          </li>
+          <li>
+            <div class="check-icon teal">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#44b8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Grass clippings bagged or mulched — your choice
+          </li>
+          <li>
+            <div class="check-icon teal">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#44b8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Blowing down paths, driveways and entertaining areas
+          </li>
+          <li>
+            <div class="check-icon teal">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#44b8b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Suitable for all block sizes — small courtyards to large acreage
+          </li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="contact.html" class="btn-pink">Get a Mowing Quote</a>
+          <a href="pricing.html" class="btn-outline">View Pricing</a>
+        </div>
+      </div>
+      <div class="service-visual">
+        <div class="service-visual-placeholder">
+          <div class="service-visual-icon teal">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#44b8b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="service-visual-title">Lawn Mowing</div>
+          <div class="service-visual-sub">Professional results every visit</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- House Cleaning -->
+  <section class="service-section" id="house-cleaning">
+    <div class="service-detail-inner reverse">
+      <div>
+        <div class="service-detail-label">House Cleaning</div>
+        <h2 class="service-detail-heading">Spotless Homes, Top to Bottom</h2>
+        <p class="service-detail-desc">Our cleaning team goes beyond the surface. From kitchens to bathrooms to living areas, every room is cleaned thoroughly and consistently. We use quality products and take pride in leaving your home looking and smelling fresh.</p>
+        <ul class="service-checklist">
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Kitchen cleaning — benches, appliances, sink &amp; splashback
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Bathroom &amp; toilet scrubbing and sanitising
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Vacuuming all carpeted areas
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Mopping all hard floors
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Dusting surfaces, skirting boards and blinds
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Interior windows and glass sliding doors
+          </li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="contact.html" class="btn-pink">Book a Clean</a>
+          <a href="pricing.html" class="btn-outline">View Pricing</a>
+        </div>
+      </div>
+      <div class="service-visual">
+        <div class="service-visual-placeholder">
+          <div class="service-visual-icon pink">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="service-visual-title">House Cleaning</div>
+          <div class="service-visual-sub">Every room, spotless</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deep Cleaning -->
+  <section class="service-section" id="deep-clean">
+    <div class="service-detail-inner">
+      <div>
+        <div class="service-detail-label">Deep Cleaning</div>
+        <h2 class="service-detail-heading">Deep Clean When It Really Matters</h2>
+        <p class="service-detail-desc">Perfect for spring cleans, move-ins, or when your home needs some extra attention. Our deep clean goes well beyond a standard clean — tackling built-up grime, inside appliances, and hard-to-reach areas.</p>
+        <ul class="service-checklist">
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Inside oven and range hood
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Inside fridge (if empty)
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Grout scrubbing in bathrooms and kitchen
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Cleaning inside cupboards and drawers
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Ceiling fans, light fittings and air vents
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Wall marks and door frames
+          </li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="contact.html" class="btn-pink">Book a Deep Clean</a>
+        </div>
+      </div>
+      <div class="service-visual">
+        <div class="service-visual-placeholder">
+          <div class="service-visual-icon pink">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="service-visual-title">Deep Cleaning</div>
+          <div class="service-visual-sub">Every corner, every crevice</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- End of Lease -->
+  <section class="service-section" id="end-of-lease">
+    <div class="service-detail-inner reverse">
+      <div>
+        <div class="service-detail-label">End of Lease Clean</div>
+        <h2 class="service-detail-heading">Get Your Full Bond Back</h2>
+        <p class="service-detail-desc">Moving out? Our end-of-lease clean is designed to meet real estate agent inspection standards. We know what agents look for and we deliver the spotless result you need to secure your full bond refund.</p>
+        <ul class="service-checklist">
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Full property clean to inspection standard
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            All rooms, kitchen, bathrooms and laundry
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Walls, skirting boards and doors wiped down
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Inside all cupboards and drawers
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Garage and outdoor entertaining areas
+          </li>
+          <li>
+            <div class="check-icon pink">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Can be combined with lawn mow for full property presentation
+          </li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="contact.html" class="btn-pink">Book End of Lease Clean</a>
+        </div>
+      </div>
+      <div class="service-visual">
+        <div class="service-visual-placeholder">
+          <div class="service-visual-icon pink">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="service-visual-title">End of Lease</div>
+          <div class="service-visual-sub">Bond-back guaranteed clean</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add-ons -->
+  <section id="addons">
+    <div class="addons-inner">
+      <div class="addons-header">
+        <div class="section-eyebrow">Extras</div>
+        <h2 class="section-title">Optional Add-Ons</h2>
+        <p class="section-subtitle">Customise your service with these popular extras. Ask about pricing when you call.</p>
+      </div>
+      <div class="addons-grid">
+        <div class="addon-card">
+          <div class="addon-card-title">Garden Bed Tidy</div>
+          <div class="addon-card-desc">Weeding, pruning and tidying up garden beds to complement your freshly mowed lawn.</div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-card-title">Hedge Trimming</div>
+          <div class="addon-card-desc">Neat, shaped hedges and shrubs to give your property a polished, well-maintained look.</div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-card-title">Gutter Clearing</div>
+          <div class="addon-card-desc">Remove leaves and debris from gutters — important before the wet season.</div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-card-title">Carpet Steam Clean</div>
+          <div class="addon-card-desc">Professional carpet steam cleaning — great for end-of-lease or a deep seasonal refresh.</div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-card-title">Window Cleaning</div>
+          <div class="addon-card-desc">Interior and exterior window cleaning for a streak-free, crystal-clear finish.</div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-card-title">Pressure Washing</div>
+          <div class="addon-card-desc">High-pressure cleaning of driveways, pathways, decks and outdoor surfaces.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta-inner">
+      <h2 class="cta-title">Ready to Book?</h2>
+      <p class="cta-sub">Call us on 0417 451 067 or send a message for a free, no-obligation quote on any of our services.</p>
+      <div class="cta-btns">
+        <a href="tel:0417451067" class="cta-btn-white">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6.09 6.09l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call 0417 451 067
+        </a>
+        <a href="contact.html" class="cta-btn-ghost">Send a Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">A-Class Cleaning &amp; Lawnmowing</div>
+          <p class="footer-brand-desc">Professional cleaning and lawn mowing services across South-West Sydney.</p>
+          <a href="tel:0417451067" class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6.09 6.09l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0417 451 067</a>
+          <a href="mailto:dbparisd4@gmail.com" class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>dbparisd4@gmail.com</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Pages</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a href="#lawn-mowing">Lawn Mowing</a></li>
+            <li><a href="#house-cleaning">House Cleaning</a></li>
+            <li><a href="#deep-clean">Deep Cleaning</a></li>
+            <li><a href="#end-of-lease">End of Lease</a></li>
+            <li><a href="#addons">Add-ons</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2025 A-Class Cleaning &amp; Lawnmowing Service. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileClose = document.getElementById('mobile-close');
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    mobileClose.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+    const desktopCta = document.getElementById('desktop-cta');
+    function checkCtaVisibility() { desktopCta.style.display = window.innerWidth > 768 ? 'inline-flex' : 'none'; }
+    checkCtaVisibility();
+    window.addEventListener('resize', checkCtaVisibility);
+  </script>
+</body>
+</html>

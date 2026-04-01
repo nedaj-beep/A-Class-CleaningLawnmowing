@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="A-Class Cleaning & Lawnmowing Service — professional cleaning and lawn mowing across South-West Sydney. Call 0417 451 067 for a free quote." />
+  <title>A-Class Cleaning & Lawnmowing | South-West Sydney</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- JSON-LD LocalBusiness Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "A-Class Cleaning & Lawnmowing Service",
+    "description": "Professional cleaning and lawn mowing services across South-West Sydney.",
+    "telephone": "0417451067",
+    "email": "dbparisd4@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Calamvale",
+      "addressRegion": "QLD",
+      "addressCountry": "AU"
+    },
+    "openingHours": "Mo-Su 07:00-18:00",
+    "priceRange": "$$"
+  }
+  </script>
+
+  <style>
+    /* ─── Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: #111111;
+      background: #ffffff;
+      margin: 0;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Syne', sans-serif;
+      font-optical-sizing: auto;
+    }
+
+    /* ─── CSS Variables ────────────────────────────────── */
+    :root {
+      --pink: #E8198B;
+      --pink-dark: #c41576;
+      --teal: #62D4D4;
+      --teal-dark: #44b8b8;
+      --charcoal: #111111;
+      --white: #FFFFFF;
+      --grey: #F7F7F7;
+    }
+
+    /* ─── 1. ANNOUNCEMENT BAR ──────────────────────────── */
+    .announcement-bar {
+      background-color: var(--pink);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 32s linear infinite;
+    }
+
+    .marquee-track span {
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding-right: 48px;
+    }
+
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── 2. NAVBAR ─────────────────────────────────────── */
+    #navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid rgba(17,17,17,0.07);
+      box-shadow: 0 1px 8px rgba(17,17,17,0.05);
+      padding: 0;
+      pointer-events: all;
+      transition: box-shadow 0.35s ease;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 82px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0;
+      background: transparent;
+    }
+
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(17,17,17,0.08);
+      box-shadow: 0 2px 16px rgba(17,17,17,0.09), 0 1px 4px rgba(232,25,139,0.06);
+    }
+
+    .nav-logo {
+      overflow: hidden;
+      height: 82px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-logo img {
+      height: 64px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    /* Glow Menu */
+    nav[aria-label="Main navigation"] {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-glow-item { position: relative; }
+
+    .nav-glow-link {
+      position: relative;
+      display: block;
+      perspective: 600px;
+      text-decoration: none;
+    }
+
+    .nav-glow-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      opacity: 0;
+      transform: scale(0.8);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nav-glow-link:hover .nav-glow-bg,
+    .nav-glow-link:focus-visible .nav-glow-bg {
+      opacity: 1;
+      transform: scale(1.6);
+    }
+
+    .nav-link-front {
+      display: flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111111;
+      transform-style: preserve-3d;
+      transform-origin: center bottom;
+      transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-link-back {
+      display: flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111111;
+      transform-style: preserve-3d;
+      transform-origin: center top;
+      transform: rotateX(90deg);
+      transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.3s ease;
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 1;
+    }
+
+    .nav-glow-link:hover .nav-link-front,
+    .nav-glow-link:focus-visible .nav-link-front {
+      transform: rotateX(-90deg);
+      opacity: 0;
+    }
+
+    .nav-glow-link:hover .nav-link-back,
+    .nav-glow-link:focus-visible .nav-link-back {
+      transform: rotateX(0deg);
+      opacity: 1;
+    }
+
+    .glow-services  .nav-glow-bg { background: radial-gradient(circle, rgba(232,25,139,0.18) 0%, rgba(232,25,139,0.06) 50%, transparent 100%); }
+    .glow-pricing   .nav-glow-bg { background: radial-gradient(circle, rgba(98,212,212,0.22) 0%, rgba(98,212,212,0.08) 50%, transparent 100%); }
+    .glow-faq       .nav-glow-bg { background: radial-gradient(circle, rgba(34,197,94,0.18) 0%, rgba(22,163,74,0.06) 50%, transparent 100%); }
+    .glow-contact   .nav-glow-bg { background: radial-gradient(circle, rgba(232,25,139,0.14) 0%, rgba(98,212,212,0.08) 50%, transparent 100%); }
+
+    .nav-book-btn {
+      display: inline-flex;
+      align-items: center;
+      background: var(--pink);
+      color: #FFFFFF !important;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 10px 22px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+      box-shadow: 0 2px 10px rgba(232,25,139,0.32);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-book-btn:hover {
+      background: var(--pink-dark);
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 4px 18px rgba(232,25,139,0.40);
+    }
+
+    .nav-book-btn:active { transform: translateY(0) scale(1); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px 8px;
+      background: none;
+      border: none;
+      outline: none;
+      margin-right: 6px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #111111;
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #FFFFFF;
+      z-index: 200;
+      padding: 96px 32px 48px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.25, 0.9, 0.3, 1), opacity 0.25s ease;
+    }
+
+    #mobile-menu.open {
+      display: block;
+      pointer-events: all;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .mobile-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #111;
+      font-size: 22px;
+      padding: 0;
+    }
+
+    #mobile-menu ul {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    #mobile-menu ul a {
+      display: block;
+      padding: 16px 0;
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #111111;
+      text-decoration: none;
+      border-bottom: 1px solid #f0f0f0;
+      transition: color 0.18s ease;
+    }
+
+    #mobile-menu ul a:hover { color: var(--pink); }
+
+    .mobile-book-btn {
+      display: block;
+      text-align: center;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 24px;
+      border-radius: 100px;
+      text-decoration: none;
+      margin-top: 16px;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .mobile-book-btn:hover {
+      background: var(--pink-dark);
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ─── 3. HERO ──────────────────────────────────────── */
+    #hero {
+      background: #FFFFFF;
+      padding: 80px 24px 96px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(98,212,212,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 10% 20%, rgba(232,25,139,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,25,139,0.08);
+      color: var(--pink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--pink);
+      border-radius: 50%;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .hero-heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(36px, 5vw, 54px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: #111111;
+      margin: 0 0 20px;
+    }
+
+    .hero-heading .accent-pink { color: var(--pink); }
+    .hero-heading .accent-teal { color: var(--teal-dark); }
+
+    .hero-subheading {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: #555;
+      margin: 0 0 32px;
+      max-width: 460px;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #F7F7F7;
+      border: 1px solid #ebebeb;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #111;
+    }
+
+    .badge svg { flex-shrink: 0; }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease;
+      box-shadow: 0 4px 20px rgba(232,25,139,0.30), 0 1px 4px rgba(232,25,139,0.15);
+    }
+
+    .btn-primary:hover {
+      background: var(--pink-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(232,25,139,0.38);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #111111;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid #ddd;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+      transform: translateY(-1px);
+    }
+
+    /* Hero right — Quote card */
+    .quote-card {
+      background: #FFFFFF;
+      border: 1px solid #ececec;
+      border-radius: 16px;
+      padding: 36px 32px 32px;
+      box-shadow:
+        0 2px 4px rgba(17,17,17,0.04),
+        0 8px 32px rgba(17,17,17,0.07),
+        0 24px 64px rgba(232,25,139,0.05);
+      position: relative;
+    }
+
+    .quote-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pink) 0%, var(--teal) 100%);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .quote-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #111;
+      margin: 0 0 6px;
+    }
+
+    .quote-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      color: #777;
+      margin: 0 0 28px;
+    }
+
+    .quote-field {
+      margin-bottom: 16px;
+    }
+
+    .quote-field label {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 7px;
+    }
+
+    .quote-field select {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #111;
+      background: #F7F7F7;
+      border: 1.5px solid #ececec;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23555' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .quote-field select:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(232,25,139,0.10);
+    }
+
+    .quote-price-box {
+      background: #F7F7F7;
+      border-radius: 10px;
+      padding: 20px 20px 18px;
+      margin-bottom: 20px;
+      margin-top: 8px;
+    }
+
+    .quote-price-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    .quote-price-amount {
+      font-family: 'Syne', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--pink);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .quote-price-note {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12.5px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .quote-cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease;
+      box-shadow: 0 4px 16px rgba(232,25,139,0.28);
+    }
+
+    .quote-cta-btn:hover {
+      background: var(--pink-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(232,25,139,0.36);
+    }
+
+    .quote-cta-btn:active { transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      #hero { padding: 56px 24px 72px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-secondary { justify-content: center; }
+      .quote-card { padding: 28px 20px 24px; }
+    }
+
+    /* ─── 4. STATS BAR ─────────────────────────────────── */
+    #stats {
+      background: var(--pink);
+      padding: 48px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #stats::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 40% 120% at 0% 50%, rgba(255,255,255,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 120% at 100% 50%, rgba(255,255,255,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 8px 16px;
+      position: relative;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .stat-number .suffix { font-size: 0.75em; font-weight: 700; }
+
+    .stat-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.80);
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 640px) {
+      .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 0; }
+      .stat-item:nth-child(1)::after, .stat-item:nth-child(3)::after { display: block; }
+      .stat-item:nth-child(2)::after, .stat-item:nth-child(4)::after { display: none; }
+      .stat-item { padding: 20px 12px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+      .stat-item:nth-child(3), .stat-item:nth-child(4) { border-bottom: none; }
+    }
+
+    /* ─── 5. SERVICES ──────────────────────────────────── */
+    #services {
+      background: var(--grey);
+      padding: 96px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #111;
+      margin: 0 0 14px;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16.5px;
+      font-weight: 400;
+      color: #666;
+      line-height: 1.75;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: #FFFFFF;
+      border: 1px solid #ececec;
+      border-radius: 16px;
+      padding: 36px 32px 32px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s ease;
+      box-shadow: 0 2px 8px rgba(17,17,17,0.04), 0 1px 2px rgba(17,17,17,0.03);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(17,17,17,0.10), 0 4px 12px rgba(232,25,139,0.08);
+    }
+
+    .service-card.featured {
+      border-color: var(--pink);
+      box-shadow: 0 4px 24px rgba(232,25,139,0.12), 0 1px 4px rgba(232,25,139,0.06);
+    }
+
+    .service-card.featured:hover {
+      box-shadow: 0 16px 48px rgba(232,25,139,0.20), 0 4px 12px rgba(232,25,139,0.10);
+    }
+
+    .service-popular-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--pink);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+
+    .service-icon.pink-icon { background: rgba(232,25,139,0.09); }
+    .service-icon.teal-icon { background: rgba(98,212,212,0.15); }
+
+    .service-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      color: #111;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    .service-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #666;
+      line-height: 1.7;
+      margin: 0 0 20px;
+      flex: 1;
+    }
+
+    .service-includes {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .service-includes li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      color: #444;
+    }
+
+    .service-includes li::before {
+      content: '';
+      width: 16px;
+      height: 16px;
+      background: rgba(232,25,139,0.10);
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23E8198B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .service-btn {
+      display: block;
+      text-align: center;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.15s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease;
+      box-shadow: 0 3px 12px rgba(232,25,139,0.22);
+    }
+
+    .service-btn:hover {
+      background: var(--pink-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(232,25,139,0.30);
+    }
+
+    .service-btn:active { transform: translateY(0); }
+
+    .service-btn.outline {
+      background: transparent;
+      color: var(--pink);
+      border: 1.5px solid var(--pink);
+      box-shadow: none;
+    }
+
+    .service-btn.outline:hover {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    @media (max-width: 900px) { .services-grid { grid-template-columns: 1fr; max-width: 480px; } }
+
+    /* ─── 6. HOW IT WORKS ──────────────────────────────── */
+    #how-it-works {
+      background: #FFFFFF;
+      padding: 96px 24px;
+    }
+
+    .steps-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 44px;
+      left: calc(16.66% + 24px);
+      right: calc(16.66% + 24px);
+      height: 2px;
+      background-image: repeating-linear-gradient(90deg, var(--pink) 0, var(--pink) 4px, transparent 4px, transparent 12px);
+    }
+
+    .step-card {
+      text-align: center;
+      padding: 40px 28px 36px;
+      border-radius: 16px;
+      background: #F7F7F7;
+      position: relative;
+      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(17,17,17,0.08);
+    }
+
+    .step-number-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--pink);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 16px rgba(232,25,139,0.30);
+    }
+
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      color: #111;
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+
+    .step-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #666;
+      line-height: 1.72;
+      margin: 0;
+    }
+
+    @media (max-width: 700px) {
+      .steps-grid { grid-template-columns: 1fr; max-width: 400px; }
+      .steps-grid::before { display: none; }
+    }
+
+    /* ─── 7. WHY US ────────────────────────────────────── */
+    #why-us {
+      background: var(--grey);
+      padding: 96px 24px;
+    }
+
+    .why-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: #FFFFFF;
+      border: 1px solid #ececec;
+      border-radius: 16px;
+      padding: 32px 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s ease;
+      box-shadow: 0 2px 8px rgba(17,17,17,0.04);
+    }
+
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 32px rgba(17,17,17,0.09), 0 3px 8px rgba(232,25,139,0.06);
+    }
+
+    .why-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .why-icon.pink { background: rgba(232,25,139,0.09); }
+    .why-icon.teal { background: rgba(98,212,212,0.15); }
+
+    .why-text h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #111;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+
+    .why-text p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14.5px;
+      color: #666;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    @media (max-width: 700px) { .why-grid { grid-template-columns: 1fr; } }
+
+    /* ─── 8. REVIEWS ───────────────────────────────────── */
+    #reviews {
+      background: var(--pink);
+      padding: 96px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #reviews::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 80% at 0% 50%, rgba(255,255,255,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 100% 50%, rgba(98,212,212,0.10) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 52px;
+      padding: 0 24px;
+    }
+
+    .reviews-header .section-eyebrow { color: rgba(255,255,255,0.75); }
+    .reviews-header .section-title { color: #FFFFFF; }
+    .reviews-header .section-subtitle { color: rgba(255,255,255,0.75); }
+
+    .testimonials-columns-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0 24px;
+      max-height: 600px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    }
+
+    .testimonial-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex-shrink: 0;
+      width: 300px;
+    }
+
+    .testimonial-col-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: scroll-up-col var(--col-duration, 18s) linear infinite;
+    }
+
+    .testimonial-col-inner:hover { animation-play-state: paused; }
+
+    @keyframes scroll-up-col {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    @media (max-width: 960px) { .testimonial-col:nth-child(3) { display: none; } }
+    @media (max-width: 640px) { .testimonial-col:nth-child(2) { display: none; } }
+
+    .review-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px 24px 20px;
+      width: 100%;
+      box-shadow: 0 4px 24px rgba(17,17,17,0.12), 0 1px 4px rgba(17,17,17,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .review-stars { display: flex; gap: 3px; color: #F5A623; font-size: 16px; }
+
+    .review-quote {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: #444;
+      flex: 1;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid #f0f0f0;
+      padding-top: 14px;
+    }
+
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--teal) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .review-meta {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      color: #888;
+      margin-top: 1px;
+    }
+
+    /* ─── 9. AREAS ─────────────────────────────────────── */
+    #areas {
+      background: #FFFFFF;
+      padding: 96px 24px;
+    }
+
+    .areas-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .area-chip {
+      background: var(--grey);
+      border: 1.5px solid #ececec;
+      border-radius: 10px;
+      padding: 16px 18px;
+      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+      cursor: default;
+    }
+
+    .area-chip:hover {
+      border-color: var(--pink);
+      background: rgba(232,25,139,0.05);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 700px) { .areas-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 420px) { .areas-grid { grid-template-columns: 1fr; } }
+
+    /* ─── 10. CTA BAND ─────────────────────────────────── */
+    #cta {
+      background: #111111;
+      padding: 80px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(232,25,139,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(98,212,212,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .cta-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+
+    .cta-title .accent { color: var(--teal); }
+
+    .cta-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      margin: 0 0 36px;
+    }
+
+    .cta-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .cta-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.15s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease;
+      box-shadow: 0 4px 20px rgba(232,25,139,0.40);
+    }
+
+    .cta-btn-primary:hover {
+      background: var(--pink-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(232,25,139,0.50);
+    }
+
+    .cta-btn-primary:active { transform: translateY(0); }
+
+    .cta-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+    }
+
+    .cta-btn-secondary:hover {
+      border-color: var(--teal);
+      background: rgba(98,212,212,0.08);
+      transform: translateY(-1px);
+    }
+
+    /* ─── 11. FOOTER ───────────────────────────────────── */
+    #footer {
+      background: #0a0a0a;
+      padding: 56px 24px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 10px;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .footer-contact-item:hover { color: var(--teal); }
+
+    .footer-col-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.50);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .footer-links a:hover { color: var(--pink); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.30);
+    }
+
+    @media (max-width: 768px) {
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SVG Filter for logo white removal (if needed) -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="remove-white" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -10 -10 -10 30 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 1. ANNOUNCEMENT BAR -->
+  <div class="announcement-bar" role="marquee" aria-label="Promotions">
+    <div class="marquee-track">
+      <span>Call us on 0417 451 067 for a FREE quote</span>
+      <span>Lawn Mowing — Regular, One-off & Commercial</span>
+      <span>House Cleaning — Routine, Deep Clean & End of Lease</span>
+      <span>Servicing South-West Sydney &amp; surrounds</span>
+      <span>Fully insured &amp; experienced team</span>
+      <span>Call us on 0417 451 067 for a FREE quote</span>
+      <span>Lawn Mowing — Regular, One-off & Commercial</span>
+      <span>House Cleaning — Routine, Deep Clean & End of Lease</span>
+      <span>Servicing South-West Sydney &amp; surrounds</span>
+      <span>Fully insured &amp; experienced team</span>
+    </div>
+  </div>
+
+  <!-- 2. NAVBAR -->
+  <header id="navbar">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <div class="nav-logo">
+        <img src="476765630_1256433605954641_3192302183061314349_n.jpg" alt="A-Class Cleaning & Lawnmowing" />
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li class="nav-glow-item glow-services">
+            <a href="services.html" class="nav-glow-link" aria-label="Services">
+              <span class="nav-glow-bg"></span>
+              <span class="nav-link-front">Services</span>
+              <span class="nav-link-back">Services</span>
+            </a>
+          </li>
+          <li class="nav-glow-item glow-pricing">
+            <a href="pricing.html" class="nav-glow-link" aria-label="Pricing">
+              <span class="nav-glow-bg"></span>
+              <span class="nav-link-front">Pricing</span>
+              <span class="nav-link-back">Pricing</span>
+            </a>
+          </li>
+          <li class="nav-glow-item glow-faq">
+            <a href="faq.html" class="nav-glow-link" aria-label="FAQ">
+              <span class="nav-glow-bg"></span>
+              <span class="nav-link-front">FAQ</span>
+              <span class="nav-link-back">FAQ</span>
+            </a>
+          </li>
+          <li class="nav-glow-item glow-contact">
+            <a href="contact.html" class="nav-glow-link" aria-label="Contact">
+              <span class="nav-glow-bg"></span>
+              <span class="nav-link-front">Contact</span>
+              <span class="nav-link-back">Contact</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Right side -->
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <a href="contact.html" class="nav-book-btn" style="display:none;" id="desktop-cta">Get a Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="mobile-close-btn" id="mobile-close" aria-label="Close menu">&#10005;</button>
+    <ul>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="mobile-book-btn">Get a Free Quote</a>
+    <div style="margin-top:32px;display:flex;flex-direction:column;gap:10px;">
+      <a href="tel:0417451067" class="footer-contact-item" style="color:#555;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6.09 6.09l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        0417 451 067
+      </a>
+    </div>
+  </div>
+
+  <!-- 3. HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <!-- Left column -->
+      <div>
+        <div class="hero-eyebrow">South-West Sydney's A-Class Service</div>
+        <h1 class="hero-heading">
+          Professional<br>
+          <span class="accent-pink">Cleaning</span> &amp;<br>
+          <span class="accent-teal">Lawnmowing</span>
+        </h1>
+        <p class="hero-subheading">
+          From spotless homes to perfectly trimmed lawns — A-Class delivers reliable, high-quality service you can count on. Residential, commercial, regular or one-off.
+        </p>
+
+        <div class="trust-badges">
+          <div class="badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Fully Insured
+          </div>
+          <div class="badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Free Quotes
+          </div>
+          <div class="badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Same-Week Bookings
+          </div>
+          <div class="badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Experienced Team
+          </div>
+        </div>
+
+        <div class="hero-btns">
+          <a href="contact.html" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6.09 6.09l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Get a Free Quote
+          </a>
+          <a href="services.html" class="btn-secondary">View Services</a>
+        </div>
+      </div>
+
+      <!-- Right column — Quick Quote card -->
+      <div>
+        <div class="quote-card">
+          <h2 class="quote-title">Get an Instant Estimate</h2>
+          <p class="quote-subtitle">Select your service type and property size</p>
+
+          <div class="quote-field">
+            <label for="service-type">Service Type</label>
+            <select id="service-type" onchange="updateEstimate()">
+              <option value="lawn">Lawn Mowing</option>
+              <option value="clean">House Cleaning</option>
+              <option value="both">Lawn + Cleaning Combo</option>
+            </select>
+          </div>
+
+          <div class="quote-field">
+            <label for="property-size">Property Size</label>
+            <select id="property-size" onchange="updateEstimate()">
+              <option value="small">Small (1–2 bed / small yard)</option>
+              <option value="medium">Medium (3 bed / medium yard)</option>
+              <option value="large">Large (4+ bed / large yard)</option>
+            </select>
+          </div>
+
+          <div class="quote-field">
+            <label for="frequency">Frequency</label>
+            <select id="frequency" onchange="updateEstimate()">
+              <option value="once">One-off</option>
+              <option value="fortnightly">Fortnightly</option>
+              <option value="weekly">Weekly</option>
+            </select>
+          </div>
+
+          <div class="quote-price-box">
+            <div class="quote-price-label">Estimated Price</div>
+            <div class="quote-price-amount" id="estimate-display">$80 – $120</div>
+            <div class="quote-price-note">Final price confirmed after free quote call</div>
+          </div>
+
+          <a href="contact.html" class="quote-cta-btn">Book Free Quote Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. STATS BAR -->
+  <section id="stats" aria-label="Key stats">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-number">200<span class="suffix">+</span></div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5<span class="suffix">★</span></div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10<span class="suffix">+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Services: Clean &amp; Mow</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SERVICES -->
+  <section id="services">
+    <div class="section-header">
+      <div class="section-eyebrow">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">Professional cleaning and lawnmowing tailored to your home, schedule and budget.</p>
+    </div>
+    <div class="services-grid">
+      <!-- Lawn Mowing -->
+      <div class="service-card">
+        <div class="service-icon teal-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#44b8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 class="service-name">Lawn Mowing</h3>
+        <p class="service-desc">Neat, clean-cut lawns every time. We mow, edge, blow and leave your yard looking its best — whether it's a small courtyard or a large block.</p>
+        <ul class="service-includes">
+          <li>Mowing &amp; edging</li>
+          <li>Whipper snipping</li>
+          <li>Clippings removed or mulched</li>
+          <li>Driveway &amp; path blow-down</li>
+        </ul>
+        <a href="services.html" class="service-btn outline">Learn More</a>
+      </div>
+
+      <!-- House Cleaning — Featured -->
+      <div class="service-card featured">
+        <div class="service-popular-badge">Most Popular</div>
+        <div class="service-icon pink-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 class="service-name">House Cleaning</h3>
+        <p class="service-desc">From routine cleans to deep cleans and end-of-lease, our thorough team leaves every room spotless. No shortcuts — just A-Class results.</p>
+        <ul class="service-includes">
+          <li>Kitchen, bathrooms &amp; living areas</li>
+          <li>Vacuuming &amp; mopping all floors</li>
+          <li>Dusting &amp; surface wipe-downs</li>
+          <li>End-of-lease cleans available</li>
+        </ul>
+        <a href="contact.html" class="service-btn">Book Now</a>
+      </div>
+
+      <!-- Combo -->
+      <div class="service-card">
+        <div class="service-icon pink-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3 class="service-name">Lawn + Clean Combo</h3>
+        <p class="service-desc">Get both services in one visit and save. Perfect for property managers and homeowners who want a completely fresh property inside and out.</p>
+        <ul class="service-includes">
+          <li>Full lawn mow &amp; edge</li>
+          <li>Complete interior clean</li>
+          <li>One visit, one invoice</li>
+          <li>Combo discount applied</li>
+        </ul>
+        <a href="contact.html" class="service-btn">Get Combo Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. HOW IT WORKS -->
+  <section id="how-it-works">
+    <div class="section-header">
+      <div class="section-eyebrow">Simple Process</div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">Getting started with A-Class is quick and hassle-free.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number-ring">1</div>
+        <h3 class="step-title">Call or Message Us</h3>
+        <p class="step-desc">Call 0417 451 067 or send us a message on Facebook. Tell us what you need and where you're located.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number-ring">2</div>
+        <h3 class="step-title">Get a Free Quote</h3>
+        <p class="step-desc">We'll give you a clear, no-obligation quote with no hidden fees. We'll work around your schedule.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number-ring">3</div>
+        <h3 class="step-title">We Get to Work</h3>
+        <p class="step-desc">Our experienced team arrives on time and delivers A-Class results — every single visit, guaranteed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. WHY US -->
+  <section id="why-us">
+    <div class="section-header">
+      <div class="section-eyebrow">Why Choose Us</div>
+      <h2 class="section-title">The A-Class Difference</h2>
+      <p class="section-subtitle">We take pride in our work and our reputation — here's why customers keep coming back.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon pink">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="why-text">
+          <h3>Fully Insured</h3>
+          <p>Every job is covered. You can trust us in and around your home with complete peace of mind.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon teal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#44b8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="why-text">
+          <h3>On Time, Every Time</h3>
+          <p>We respect your time. Our team shows up when we say we will — no waiting around or last-minute cancellations.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon pink">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="why-text">
+          <h3>Experienced &amp; Friendly Team</h3>
+          <p>Our team has years of experience in cleaning and grounds maintenance, and we treat every property like our own.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon teal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#44b8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="why-text">
+          <h3>Transparent Pricing</h3>
+          <p>No hidden fees, no surprises. We provide clear quotes upfront so you always know what you're paying for.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon teal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#44b8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="why-text">
+          <h3>Flexible Scheduling</h3>
+          <p>Need a regular weekly clean? A one-off mow before a big event? We fit around your life, not the other way around.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon pink">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8198B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="why-text">
+          <h3>Satisfaction Guaranteed</h3>
+          <p>If you're not 100% happy, we'll come back and make it right. Your satisfaction is our #1 priority.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. REVIEWS -->
+  <section id="reviews">
+    <div class="reviews-header">
+      <div class="section-eyebrow">Customer Reviews</div>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-subtitle">Real feedback from real customers across South-West Sydney.</p>
+    </div>
+    <div class="testimonials-columns-wrap">
+      <!-- Column 1 -->
+      <div class="testimonial-col">
+        <div class="testimonial-col-inner" style="--col-duration: 22s;">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Amazing service! The lawn looks better than it ever has. They were on time, tidy and really professional. Will definitely be booking again."</p>
+            <div class="review-author">
+              <div class="review-avatar">SK</div>
+              <div>
+                <div class="review-name">Sarah K.</div>
+                <div class="review-meta">Calamvale · Lawn Mowing</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"We used A-Class for an end-of-lease clean and the result was perfect. Got our full bond back. Highly recommend!"</p>
+            <div class="review-author">
+              <div class="review-avatar">MT</div>
+              <div>
+                <div class="review-name">Mark T.</div>
+                <div class="review-meta">Liverpool · End of Lease Clean</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Friendly team, great price and the house looked spotless after. Highly recommend to anyone in the area."</p>
+            <div class="review-author">
+              <div class="review-avatar">JL</div>
+              <div>
+                <div class="review-name">Jessica L.</div>
+                <div class="review-meta">Walloong · House Cleaning</div>
+              </div>
+            </div>
+          </div>
+          <!-- Duplicate for seamless scroll -->
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Amazing service! The lawn looks better than it ever has. They were on time, tidy and really professional. Will definitely be booking again."</p>
+            <div class="review-author">
+              <div class="review-avatar">SK</div>
+              <div>
+                <div class="review-name">Sarah K.</div>
+                <div class="review-meta">Calamvale · Lawn Mowing</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"We used A-Class for an end-of-lease clean and the result was perfect. Got our full bond back. Highly recommend!"</p>
+            <div class="review-author">
+              <div class="review-avatar">MT</div>
+              <div>
+                <div class="review-name">Mark T.</div>
+                <div class="review-meta">Liverpool · End of Lease Clean</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Friendly team, great price and the house looked spotless after. Highly recommend to anyone in the area."</p>
+            <div class="review-author">
+              <div class="review-avatar">JL</div>
+              <div>
+                <div class="review-name">Jessica L.</div>
+                <div class="review-meta">Walloong · House Cleaning</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="testimonial-col">
+        <div class="testimonial-col-inner" style="--col-duration: 27s;">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Booked the combo deal — lawn and clean in one visit. Saved me so much time and the property looked absolutely brand new."</p>
+            <div class="review-author">
+              <div class="review-avatar">RP</div>
+              <div>
+                <div class="review-name">Rachel P.</div>
+                <div class="review-meta">Calamvale · Combo Deal</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"I've tried several cleaning services before and none of them come close to A-Class. The attention to detail is incredible."</p>
+            <div class="review-author">
+              <div class="review-avatar">BN</div>
+              <div>
+                <div class="review-name">Ben N.</div>
+                <div class="review-meta">Liverpool · Regular Clean</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Really happy with the lawn service. My yard was completely overgrown and they transformed it in one visit. Very reasonable price too."</p>
+            <div class="review-author">
+              <div class="review-avatar">CM</div>
+              <div>
+                <div class="review-name">Claire M.</div>
+                <div class="review-meta">Walloong · Lawn Mowing</div>
+              </div>
+            </div>
+          </div>
+          <!-- Duplicate -->
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Booked the combo deal — lawn and clean in one visit. Saved me so much time and the property looked absolutely brand new."</p>
+            <div class="review-author">
+              <div class="review-avatar">RP</div>
+              <div>
+                <div class="review-name">Rachel P.</div>
+                <div class="review-meta">Calamvale · Combo Deal</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"I've tried several cleaning services before and none of them come close to A-Class. The attention to detail is incredible."</p>
+            <div class="review-author">
+              <div class="review-avatar">BN</div>
+              <div>
+                <div class="review-name">Ben N.</div>
+                <div class="review-meta">Liverpool · Regular Clean</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Really happy with the lawn service. My yard was completely overgrown and they transformed it in one visit. Very reasonable price too."</p>
+            <div class="review-author">
+              <div class="review-avatar">CM</div>
+              <div>
+                <div class="review-name">Claire M.</div>
+                <div class="review-meta">Walloong · Lawn Mowing</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="testimonial-col">
+        <div class="testimonial-col-inner" style="--col-duration: 19s;">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Excellent communication and the clean was thorough. Every room was done perfectly. Our go-to cleaning service from now on."</p>
+            <div class="review-author">
+              <div class="review-avatar">DH</div>
+              <div>
+                <div class="review-name">David H.</div>
+                <div class="review-meta">Calamvale · Deep Clean</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Used them for a rental property turn-around. Quick, reliable and the standard was exactly what my property manager expected."</p>
+            <div class="review-author">
+              <div class="review-avatar">AT</div>
+              <div>
+                <div class="review-name">Anna T.</div>
+                <div class="review-meta">Liverpool · Rental Clean</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Always on time, always do a great job. I've been using A-Class for over a year now for fortnightly lawn mowing and can't fault them."</p>
+            <div class="review-author">
+              <div class="review-avatar">GW</div>
+              <div>
+                <div class="review-name">Gary W.</div>
+                <div class="review-meta">Walloong · Fortnightly Mow</div>
+              </div>
+            </div>
+          </div>
+          <!-- Duplicate -->
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Excellent communication and the clean was thorough. Every room was done perfectly. Our go-to cleaning service from now on."</p>
+            <div class="review-author">
+              <div class="review-avatar">DH</div>
+              <div>
+                <div class="review-name">David H.</div>
+                <div class="review-meta">Calamvale · Deep Clean</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Used them for a rental property turn-around. Quick, reliable and the standard was exactly what my property manager expected."</p>
+            <div class="review-author">
+              <div class="review-avatar">AT</div>
+              <div>
+                <div class="review-name">Anna T.</div>
+                <div class="review-meta">Liverpool · Rental Clean</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Always on time, always do a great job. I've been using A-Class for over a year now for fortnightly lawn mowing and can't fault them."</p>
+            <div class="review-author">
+              <div class="review-avatar">GW</div>
+              <div>
+                <div class="review-name">Gary W.</div>
+                <div class="review-meta">Walloong · Fortnightly Mow</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SERVICE AREAS -->
+  <section id="areas">
+    <div class="section-header">
+      <div class="section-eyebrow">Service Areas</div>
+      <h2 class="section-title">Where We Operate</h2>
+      <p class="section-subtitle">We service homes and businesses across South-West Sydney and surrounding suburbs.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-chip">Calamvale</div>
+      <div class="area-chip">Liverpool</div>
+      <div class="area-chip">Walloong</div>
+      <div class="area-chip">Cabramatta</div>
+      <div class="area-chip">Fairfield</div>
+      <div class="area-chip">Wetherill Park</div>
+      <div class="area-chip">Prestons</div>
+      <div class="area-chip">Green Valley</div>
+      <div class="area-chip">Bossley Park</div>
+      <div class="area-chip">Canley Vale</div>
+      <div class="area-chip">Miller</div>
+      <div class="area-chip">&amp; Surrounds</div>
+    </div>
+  </section>
+
+  <!-- 10. CTA BAND -->
+  <section id="cta">
+    <div class="cta-inner">
+      <h2 class="cta-title">Ready for an <span class="accent">A-Class</span> Result?</h2>
+      <p class="cta-sub">Call us today for a free, no-obligation quote. We'll get your lawn mowed and your home spotless — fast.</p>
+      <div class="cta-btns">
+        <a href="tel:0417451067" class="cta-btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6.09 6.09l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call 0417 451 067
+        </a>
+        <a href="contact.html" class="cta-btn-secondary">Send a Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FOOTER -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">A-Class Cleaning &amp; Lawnmowing</div>
+          <p class="footer-brand-desc">Professional cleaning and lawn mowing services across South-West Sydney. Reliable, affordable and A-Class every time.</p>
+          <a href="tel:0417451067" class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6.09 6.09l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            0417 451 067
+          </a>
+          <a href="mailto:dbparisd4@gmail.com" class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            dbparisd4@gmail.com
+          </a>
+        </div>
+        <div>
+          <div class="footer-col-title">Pages</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a href="services.html">Lawn Mowing</a></li>
+            <li><a href="services.html">House Cleaning</a></li>
+            <li><a href="services.html">Deep Cleaning</a></li>
+            <li><a href="services.html">End of Lease Clean</a></li>
+            <li><a href="services.html">Combo Package</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2025 A-Class Cleaning &amp; Lawnmowing Service. All rights reserved.</span>
+        <a href="https://www.facebook.com/people/A-Class-Cleaning-and-Lawnmowing" target="_blank" rel="noopener" class="footer-contact-item" style="margin:0;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          Facebook
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileClose = document.getElementById('mobile-close');
+
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    mobileClose.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+
+    // Show desktop CTA on larger screens
+    const desktopCta = document.getElementById('desktop-cta');
+    function checkCtaVisibility() {
+      desktopCta.style.display = window.innerWidth > 768 ? 'inline-flex' : 'none';
+    }
+    checkCtaVisibility();
+    window.addEventListener('resize', checkCtaVisibility);
+
+    // Quick estimate calculator
+    const PRICES = {
+      lawn:  { small: [80, 120],  medium: [120, 180], large: [180, 260] },
+      clean: { small: [120, 180], medium: [180, 260], large: [260, 380] },
+      both:  { small: [180, 260], medium: [260, 380], large: [380, 560] },
+    };
+
+    const FREQ_DISC = { once: 1, fortnightly: 0.95, weekly: 0.90 };
+    const FREQ_NOTE = {
+      once: 'One-off visit price',
+      fortnightly: '5% fortnightly discount applied',
+      weekly: '10% weekly discount applied',
+    };
+
+    function updateEstimate() {
+      const svc  = document.getElementById('service-type').value;
+      const size = document.getElementById('property-size').value;
+      const freq = document.getElementById('frequency').value;
+      const [lo, hi] = PRICES[svc][size];
+      const disc = FREQ_DISC[freq];
+      const loD = Math.round(lo * disc);
+      const hiD = Math.round(hi * disc);
+      const display = document.getElementById('estimate-display');
+      display.style.opacity = '0';
+      display.style.transform = 'translateY(4px)';
+      setTimeout(() => {
+        display.textContent = `$${loD} – $${hiD}`;
+        display.style.opacity = '1';
+        display.style.transform = 'translateY(0)';
+      }, 120);
+    }
+  </script>
+</body>
+</html>
